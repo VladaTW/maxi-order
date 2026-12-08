@@ -25,4 +25,20 @@ public final class Money {
     public int hashCode() {
         return Objects.hash(amount.stripTrailingZeros());
     }
+
+    public Money plus(Money other) {
+        return new Money(this.amount.add(other.amount));
+    }
+
+    public Money minus(Money other) {
+        return new Money(this.amount.subtract(other.amount));
+    }
+
+    public Money times(int multiplier) {
+        return new Money(this.amount.multiply(BigDecimal.valueOf(multiplier)));
+    }
+
+    public Money divide(int divisor) {
+        return new Money(this.amount.divide(BigDecimal.valueOf(divisor)));
+    }
 }
