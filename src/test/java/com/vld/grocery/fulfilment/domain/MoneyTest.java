@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static com.vld.grocery.fulfilment.domain.Money.of;
 
 public class MoneyTest {
     @Test
