@@ -1,9 +1,12 @@
 package com.vld.grocery.fulfilment.domain;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Objects;
 
 public final class Money {
+    private static final BigDecimal SWEDISH_ROUNDING_STEP = new BigDecimal("0.05");
+
     private final BigDecimal amount;
 
     private Money(BigDecimal amount) {
@@ -38,7 +41,10 @@ public final class Money {
         return new Money(this.amount.multiply(BigDecimal.valueOf(multiplier)));
     }
 
-    public Money divide(int divisor) {
-        return new Money(this.amount.divide(BigDecimal.valueOf(divisor)));
+
+    public Money percent(int percent) {
+//        BigDecima
+        return new Money(amount.multiply(BigDecimal.valueOf(percent)).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP));
+//        return this.times(i).divide(BigDecimal.valueOf(100));
     }
 }
