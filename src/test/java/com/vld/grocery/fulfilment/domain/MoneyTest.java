@@ -1,55 +1,46 @@
 package com.vld.grocery.fulfilment.domain;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class MoneyTest {
+class MoneyTest {
+
     @Test
-    @DisplayName("Money.of should create Money instances that are equal for equivalent amounts, regardless of scale")
-    void testMoneyCreation() {
+    @DisplayName("amounts are held to two decimal places so equal values are equal")
+    void normalisesScale() {
         assertEquals(Money.of("1.5"), Money.of("1.50"));
+        assertEquals("1.50", Money.of("1.5").toPlainString());
     }
 
     @Test
-    @DisplayName("Money.plus() should add two Money instances correctly")
-    void testAddingMoney() {
-        Money money1 = Money.of("2.00");
-        Money money2 = Money.of("3.00");
-        Money sum = Money.of("5.00");
-        assertEquals(sum, money1.plus(money2));
+    void addsSubtractsAndMultiplies() {
+        assertEquals(Money.of("3.05"), Money.of("1.65").plus(Money.of("1.40")));
+        assertEquals(Money.of("0.25"), Money.of("1.65").minus(Money.of("1.40")));
+        assertEquals(Money.of("4.95"), Money.of("1.65").times(3));
     }
 
     @Test
-    @DisplayName("Money.plus() should add two Money instances with different scales correctly")
-    void testAddingMoneyWithDifferentScales() {
-        Money money1 = Money.of("2.0");
-        Money money2 = Money.of("3.00");
-        Money sum = Money.of("5.00");
-        assertEquals(sum, money1.plus(money2));
-    }
-
-    @Test
-    void testSubtractingMoney() {
-        Money money1 = Money.of("5.00");
-        Money money2 = Money.of("3.00");
-        Money difference = Money.of("2.00");
-        assertEquals(difference, money1.minus(money2));
-    }
-
-    @Test
-    void testMoneyMultiplication() {
-        Money money = Money.of("2.00");
-        Money product = Money.of("6.00");
-        assertEquals(product, money.times(3));
-    }
-
-//    15% of £1.15 is £0.17
-    @Test
-    void testPercentageCalculation() {
+    @DisplayName("percentages round half-up to the penny")
+    void percentageRoundsHalfUp() {
         // 15% of £1.15 = £0.1725 -> £0.17 ; 50% of £0.05 = £0.025 -> £0.03
         assertEquals(Money.of("0.17"), Money.of("1.15").percent(15));
+        assertEquals(Money.of("0.03"), Money.of("0.05").percent(50));
+    }
+
+    @Test
+    void comparesAmounts() {
+        assertTrue(Money.of("39.99").isLessThan(Money.of("40.00")));
+        assertTrue(Money.of("40.00").isGreaterThanOrEqualTo(Money.of("40")));
+        assertEquals(Money.of("2.00"), Money.max(Money.of("2.00"), Money.of("1.99")));
+    }
+
+    @Test
+    void rejectsNegativeAmounts() {
+        assertThrows(IllegalArgumentException.class, () -> Money.of("-0.01"));
+        assertThrows(IllegalArgumentException.class, () -> Money.of("1.00").minus(Money.of("2.00")));
     }
 }

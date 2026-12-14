@@ -26,7 +26,7 @@ Hexagonal ("ports and adapters"): the domain and the use case know nothing about
 
 ```
 com.example.grocery.fulfilment
-├── domain       Money, Product, OrderRequest, Order, OrderLine, OrderStatus, LineStatus
+├── domain       Money, Product, OrderRequest, Order, OrderLine, OrderStatus, LineStatus, DeliveryDetails
 ├── validation   OrderValidator, ValidationError, ValidationCode
 ├── pricing      PricingService, Promotion (PercentageOff, MultiBuy), DeliveryChargePolicy
 ├── inventory    InventoryService (port), InMemoryInventory, Reservation, exceptions
